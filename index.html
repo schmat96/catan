@@ -50,11 +50,11 @@ footer{text-align:center;color:#b8c9bb;font-size:.72rem;margin:17px 0 0}
 <script>
 (() => {
  const resources=[{symbol:"🌲",name:"WOOD"},{symbol:"🧱",name:"BRICK"},{symbol:"🐑",name:"WOOL"},{symbol:"🌾",name:"GRAIN"},{symbol:"⛰️",name:"ORE"},{symbol:"🪙",name:"GOLD"}];
- let values=[0,1,2,3,4,5],held=Array(6).fill(false),rollsLeft=3;
+ let values=[0,1,2,3,4,5],held=Array(6).fill(false),rollsLeft=2;
  const dice=[...document.querySelectorAll(".die")],rollsLabel=document.getElementById("rolls"),rollButton=document.getElementById("roll"),counts=document.getElementById("counts");
  function render(){
   dice.forEach((b,i)=>{const r=resources[values[i]];b.querySelector(".symbol").textContent=r.symbol;b.querySelector(".name").textContent=r.name;b.classList.toggle("held",held[i]);b.setAttribute("aria-pressed",String(held[i]));b.setAttribute("aria-label",`Die ${i+1}: ${r.name}${held[i]?", held":", not held"}`)});
-  rollsLabel.textContent=`${rollsLeft} / 3`;rollButton.disabled=rollsLeft===0;
+  rollsLabel.textContent=`${rollsLeft} / 2`;rollButton.disabled=rollsLeft===0;
   const total=resources.map((r,i)=>({...r,count:values.filter(v=>v===i).length})).filter(r=>r.count);
   counts.innerHTML=total.map(r=>`<span class="chip">${r.symbol} ${r.name}: <b>${r.count}</b></span>`).join("");
  }
