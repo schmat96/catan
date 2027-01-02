@@ -178,9 +178,11 @@ button.action {
   border: 1px solid #71917c;
 }
 
+/* BUILDING REQUIREMENTS */
+
 .summary {
-  margin-top: 18px;
-  padding: 14px 16px;
+  margin-top: 20px;
+  padding: 16px;
   border-radius: 15px;
   background: #0000002b;
 }
@@ -189,29 +191,87 @@ button.action {
   font-size: .82rem;
   letter-spacing: .12em;
   color: #e7c879;
-  margin: 0 0 9px;
+  margin: 0 0 5px;
+}
+
+.summary-subtitle {
+  color: #c2d0c3;
+  font-size: .76rem;
+  margin: 0 0 13px;
 }
 
 #counts {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+}
+
+.building {
+  background: #ffffff0d;
+  border: 1px solid #ffffff30;
+  border-radius: 13px;
+  padding: 12px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  transition: opacity .2s, background .2s, border-color .2s;
+}
+
+.building.missing {
+  opacity: .35;
+  filter: grayscale(1);
+}
+
+.building.available {
+  background: #e7b94f20;
+  border: 1px solid #e7b94f;
+}
+
+.building-name {
+  font-size: .88rem;
+  font-weight: 900;
+  letter-spacing: .07em;
+}
+
+.building.available .building-name {
+  color: #f2ce72;
+}
+
+.building-resources {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 6px;
 }
 
-.chip {
-  background: #ffffff1f;
-  border-radius: 30px;
-  padding: 6px 9px;
-  font-size: .78rem;
+.resource-chip {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 3px;
+  background: #ffffff15;
+  border-radius: 8px;
+  padding: 4px 6px;
+  font-size: .66rem;
+  font-weight: 750;
 }
 
-.chip img {
-  width: 23px;
-  height: 23px;
+.resource-chip img {
+  width: 22px;
+  height: 22px;
   object-fit: contain;
+}
+
+.building.available .resource-chip {
+  background: #e7b94f25;
+}
+
+.building-status {
+  font-size: .65rem;
+  font-weight: 850;
+  letter-spacing: .07em;
+}
+
+.building.available .building-status {
+  color: #f2ce72;
 }
 
 footer {
@@ -219,6 +279,10 @@ footer {
   color: #b8c9bb;
   font-size: .72rem;
   margin: 17px 0 0;
+}
+
+@media (max-width: 360px) {
+  #counts { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -280,8 +344,11 @@ footer {
 </section>
 
 <section class="summary">
-  <h2>THIS ROLL</h2>
-  <div id="counts"></div>
+  <h2>BUILDING REQUIREMENTS</h2>
+  <p class="summary-subtitle">
+    Available buildings are highlighted by your current dice roll.
+  </p>
+  <div id="counts" aria-live="polite"></div>
 </section>
 
 <footer>
@@ -300,6 +367,40 @@ footer {
     { image: "grain.jpeg", name: "GRAIN" },
     { image: "ore.jpeg", name: "ORE" },
     { image: "gold.jpeg", name: "GOLD" }
+  ];
+
+  const buildings = [
+    {
+      name: "STREET",
+      requirements: {
+        LUMBER: 1,
+        BRICK: 1
+      }
+    },
+    {
+      name: "SHIELD",
+      requirements: {
+        WOOL: 1,
+        GRAIN: 1,
+        ORE: 1
+      }
+    },
+    {
+      name: "VILLAGE",
+      requirements: {
+        BRICK: 1,
+        LUMBER: 1,
+        WOOL: 1,
+        GRAIN: 1
+      }
+    },
+    {
+      name: "TOWN",
+      requirements: {
+        GRAIN: 2,
+        ORE: 3
+      }
+    }
   ];
 
   let values = [0,1,2,3,4,5];
@@ -337,19 +438,48 @@ footer {
     rollsLabel.textContent = `${rollsLeft + 1} / 3`;
     rollButton.disabled = rollsLeft === 0;
 
-    const total = resources
-      .map((resource,i) => ({
-        ...resource,
-        count: values.filter(value => value === i).length
-      }))
-      .filter(resource => resource.count);
+    // Count the resources in the current dice roll.
+    const available = {};
 
-    counts.innerHTML = total.map(resource => `
-      <span class="chip">
-        <img src="${resource.image}" alt="">
-        ${resource.name}: <b>${resource.count}</b>
-      </span>
-    `).join("");
+    resources.forEach(resource => {
+      available[resource.name] = values.filter(
+        value => resources[value].name === resource.name
+      ).length;
+    });
+
+    // Display all four buildings and check their requirements.
+    counts.innerHTML = buildings.map(building => {
+
+      const isAvailable = Object.entries(building.requirements)
+        .every(([resource,needed]) =>
+          (available[resource] || 0) >= needed
+        );
+
+      const resourceHTML = Object.entries(building.requirements)
+        .map(([resource,needed]) => {
+          const item = resources.find(r => r.name === resource);
+
+          return `
+            <span class="resource-chip">
+              <img src="${item.image}" alt="">
+              ${needed > 1 ? needed + "× " : ""}${resource}
+            </span>
+          `;
+        }).join("");
+
+      return `
+        <div class="building ${isAvailable ? "available" : "missing"}">
+          <div class="building-name">${building.name}</div>
+          <div class="building-resources">
+            ${resourceHTML}
+          </div>
+          <div class="building-status">
+            ${isAvailable ? "✓ AVAILABLE" : "✕ MISSING RESOURCES"}
+          </div>
+        </div>
+      `;
+
+    }).join("");
 
   }
 
@@ -403,4 +533,3 @@ footer {
 
 </body>
 </html>
-
