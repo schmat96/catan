@@ -25,7 +25,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  padding: calc(18px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+  padding: calc(8px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));
   background: radial-gradient(circle at top,#315d48,#183d32 68%);
   color: var(--cream);
   font-family: system-ui,-apple-system,sans-serif;
@@ -33,72 +33,73 @@ body {
   justify-content: center;
 }
 
-main { width: min(100%,560px); }
+main {
+  width: min(100%, 480px);
+}
 
 header {
   text-align: center;
-  margin: 8px 0 22px;
+  margin: 2px 0 10px;
 }
 
 .eyebrow {
   color: #e7c879;
   letter-spacing: .2em;
-  font-size: .72rem;
+  font-size: .65rem;
   font-weight: 800;
 }
 
 h1 {
-  margin: 5px 0 4px;
-  font-size: clamp(2rem,9vw,3rem);
+  margin: 2px 0;
+  font-size: 2rem;
   line-height: 1.05;
   letter-spacing: .04em;
 }
 
-.subtitle { margin: 0; color: #d6dfd1; }
-
 .status {
   background: #ffffff1a;
   border: 1px solid #ffffff29;
-  border-radius: 16px;
-  padding: 13px 16px;
+  border-radius: 12px;
+  padding: 8px 13px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 18px;
+  margin-bottom: 10px;
+  font-size: .85rem;
 }
 
 .status strong {
   color: #f2ce72;
-  font-size: 1.15rem;
+  font-size: 1rem;
 }
 
 .dice-grid {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 12px;
+  gap: 9px;
 }
 
 .die {
   aspect-ratio: 1;
-  border: 3px solid #e7ddc4;
-  border-radius: 19px;
+  border: 2px solid #e7ddc4;
+  border-radius: 15px;
   background: linear-gradient(145deg,#fffdf5,#e9dfc8);
   color: #26342d;
-  box-shadow: 0 6px 0 #b5a98d,0 10px 18px #081d1680;
+  box-shadow: 0 4px 0 #b5a98d;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  padding: 9px;
+  gap: 2px;
+  padding: 6px;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 
 .die:active {
-  transform: translateY(3px);
-  box-shadow: 0 3px 0 #b5a98d;
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #b5a98d;
 }
 
 .die .symbol {
@@ -116,45 +117,37 @@ h1 {
 }
 
 .die .name {
-  font-size: clamp(.62rem,2.8vw,.82rem);
+  font-size: clamp(.58rem,2.8vw,.75rem);
   font-weight: 850;
-  letter-spacing: .045em;
+  letter-spacing: .04em;
 }
 
 .die.held {
   border-color: #f0c451;
   background: linear-gradient(145deg,#fff4c9,#f3d77f);
-  box-shadow: 0 6px 0 #b18a2e,0 10px 18px #081d1680;
+  box-shadow: 0 4px 0 #b18a2e;
 }
 
 .die.held:after {
   content: "HELD";
-  font-size: .58rem;
+  font-size: .5rem;
   font-weight: 900;
-  letter-spacing: .12em;
   color: #76500a;
-  margin-top: 1px;
-}
-
-.hint {
-  text-align: center;
-  color: #d3dfd2;
-  font-size: .82rem;
-  margin: 18px 0;
 }
 
 .actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 8px;
+  margin-top: 12px;
 }
 
 button.action {
   border: 0;
-  border-radius: 14px;
-  min-height: 54px;
-  padding: 12px 10px;
-  font: 800 1rem system-ui,sans-serif;
+  border-radius: 11px;
+  min-height: 43px;
+  padding: 8px;
+  font: 800 .85rem system-ui,sans-serif;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -163,14 +156,20 @@ button.action {
   grid-column: 1/-1;
   background: var(--gold);
   color: #302712;
-  font-size: 1.12rem;
-  min-height: 62px;
-  box-shadow: 0 4px 0 #a77b25;
+  font-size: 1rem;
+  min-height: 49px;
+  box-shadow: 0 3px 0 #a77b25;
 }
 
-#roll:disabled { opacity: .48; cursor: not-allowed; }
+#roll:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+}
 
-#new { background: #e8eee5; color: #183d32; }
+#new {
+  background: #e8eee5;
+  color: #183d32;
+}
 
 #clear {
   background: #315b49;
@@ -178,59 +177,50 @@ button.action {
   border: 1px solid #71917c;
 }
 
-/* BUILDING REQUIREMENTS */
-
 .summary {
-  margin-top: 20px;
-  padding: 16px;
-  border-radius: 15px;
+  margin-top: 13px;
+  padding: 12px;
+  border-radius: 13px;
   background: #0000002b;
 }
 
 .summary h2 {
-  font-size: .82rem;
+  font-size: .75rem;
   letter-spacing: .12em;
   color: #e7c879;
-  margin: 0 0 5px;
-}
-
-.summary-subtitle {
-  color: #c2d0c3;
-  font-size: .76rem;
-  margin: 0 0 13px;
+  margin: 0 0 9px;
 }
 
 #counts {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 10px;
+  gap: 8px;
 }
 
 .building {
   background: #ffffff0d;
   border: 1px solid #ffffff30;
-  border-radius: 13px;
-  padding: 12px 9px;
+  border-radius: 10px;
+  padding: 9px;
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  transition: opacity .2s, background .2s, border-color .2s;
+  gap: 7px;
 }
 
 .building.missing {
-  opacity: .35;
+  opacity: .32;
   filter: grayscale(1);
 }
 
 .building.available {
   background: #e7b94f20;
-  border: 1px solid #e7b94f;
+  border-color: #e7b94f;
 }
 
 .building-name {
-  font-size: .88rem;
+  font-size: .8rem;
   font-weight: 900;
-  letter-spacing: .07em;
+  letter-spacing: .06em;
 }
 
 .building.available .building-name {
@@ -240,7 +230,7 @@ button.action {
 .building-resources {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
 
 .resource-chip {
@@ -248,15 +238,15 @@ button.action {
   align-items: center;
   gap: 3px;
   background: #ffffff15;
-  border-radius: 8px;
-  padding: 4px 6px;
-  font-size: .66rem;
+  border-radius: 7px;
+  padding: 3px 5px;
+  font-size: .6rem;
   font-weight: 750;
 }
 
 .resource-chip img {
-  width: 22px;
-  height: 22px;
+  width: 19px;
+  height: 19px;
   object-fit: contain;
 }
 
@@ -265,24 +255,19 @@ button.action {
 }
 
 .building-status {
-  font-size: .65rem;
+  font-size: .58rem;
   font-weight: 850;
-  letter-spacing: .07em;
+  letter-spacing: .05em;
 }
 
 .building.available .building-status {
   color: #f2ce72;
 }
 
-footer {
-  text-align: center;
-  color: #b8c9bb;
-  font-size: .72rem;
-  margin: 17px 0 0;
-}
-
 @media (max-width: 360px) {
-  #counts { grid-template-columns: 1fr; }
+  .building { padding: 7px; }
+  .resource-chip { font-size: .55rem; }
+  .resource-chip img { width: 16px; height: 16px; }
 }
 </style>
 </head>
@@ -293,12 +278,11 @@ footer {
 <header>
   <div class="eyebrow">THE DICE GAME</div>
   <h1>CATAN</h1>
-  <p class="subtitle">Your six dice, ready for the journey.</p>
 </header>
 
-<section class="status" aria-live="polite">
-  <span>Rolls remaining</span>
-  <strong id="rolls">3 / 3</strong>
+<section class="status">
+  <span>ROLLS REMAINING</span>
+  <strong id="rolls">2 / 2</strong>
 </section>
 
 <section class="dice-grid" aria-label="Six dice">
@@ -335,8 +319,6 @@ footer {
 
 </section>
 
-<p class="hint">Tap a die to hold it 🔒 or release it before your next roll.</p>
-
 <section class="actions">
   <button class="action" id="roll">🎲 ROLL DICE</button>
   <button class="action" id="new">↻ NEW TURN</button>
@@ -345,15 +327,8 @@ footer {
 
 <section class="summary">
   <h2>BUILDING REQUIREMENTS</h2>
-  <p class="summary-subtitle">
-    Available buildings are highlighted by your current dice roll.
-  </p>
-  <div id="counts" aria-live="polite"></div>
+  <div id="counts"></div>
 </section>
-
-<footer>
-  Tap a die to keep its result. You get up to three rolls each turn.
-</footer>
 
 </main>
 
@@ -372,34 +347,19 @@ footer {
   const buildings = [
     {
       name: "STREET",
-      requirements: {
-        LUMBER: 1,
-        BRICK: 1
-      }
+      requirements: { LUMBER: 1, BRICK: 1 }
     },
     {
       name: "SHIELD",
-      requirements: {
-        WOOL: 1,
-        GRAIN: 1,
-        ORE: 1
-      }
+      requirements: { WOOL: 1, GRAIN: 1, ORE: 1 }
     },
     {
       name: "VILLAGE",
-      requirements: {
-        BRICK: 1,
-        LUMBER: 1,
-        WOOL: 1,
-        GRAIN: 1
-      }
+      requirements: { BRICK: 1, LUMBER: 1, WOOL: 1, GRAIN: 1 }
     },
     {
       name: "TOWN",
-      requirements: {
-        GRAIN: 2,
-        ORE: 3
-      }
+      requirements: { GRAIN: 2, ORE: 3 }
     }
   ];
 
@@ -417,15 +377,13 @@ footer {
     dice.forEach((button,i) => {
 
       const resource = resources[values[i]];
-
       const img = button.querySelector(".symbol img");
+
       img.src = resource.image;
       img.alt = resource.name;
 
       button.querySelector(".name").textContent = resource.name;
-
       button.classList.toggle("held",held[i]);
-
       button.setAttribute("aria-pressed",String(held[i]));
 
       button.setAttribute(
@@ -435,10 +393,9 @@ footer {
 
     });
 
-    rollsLabel.textContent = `${rollsLeft + 1} / 3`;
+    rollsLabel.textContent = `${rollsLeft} / 2`;
     rollButton.disabled = rollsLeft === 0;
 
-    // Count the resources in the current dice roll.
     const available = {};
 
     resources.forEach(resource => {
@@ -447,7 +404,6 @@ footer {
       ).length;
     });
 
-    // Display all four buildings and check their requirements.
     counts.innerHTML = buildings.map(building => {
 
       const isAvailable = Object.entries(building.requirements)
@@ -470,11 +426,9 @@ footer {
       return `
         <div class="building ${isAvailable ? "available" : "missing"}">
           <div class="building-name">${building.name}</div>
-          <div class="building-resources">
-            ${resourceHTML}
-          </div>
+          <div class="building-resources">${resourceHTML}</div>
           <div class="building-status">
-            ${isAvailable ? "✓ AVAILABLE" : "✕ MISSING RESOURCES"}
+            ${isAvailable ? "✓ AVAILABLE" : "✕ MISSING"}
           </div>
         </div>
       `;
@@ -533,3 +487,4 @@ footer {
 
 </body>
 </html>
+
